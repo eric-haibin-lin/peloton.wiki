@@ -50,7 +50,7 @@ Skip list is the default index type in MemSQL. Skip list is lock free and thus l
 
 Skip list involves more pointer chasing than B+ tree which could potentially lead to more cache misses. In MemSQL, heuristics are applied to organize nearby nodes on the same physical page to mitigate penalties caused by pointer chasing. 
 
-Hash table index is also supported in MemSQL to perform fast exact-match queries. 
+Lock-free hash table is also supported in MemSQL to perform fast exact-match queries. 
 
 ## Foreign Keys 
 **Foreign Keys Options: Not Supported**

@@ -1,5 +1,11 @@
 # MemSQL 
 
+## Description
+MemSQL is a distributed in-memory relational database with high performance on both transactional and analytical workload. 
+
+## History
+MemSQL was a Y-combinator graduate, founded in 2011.
+
 ## System Architecture 
 **System Architecture Options: Shared Nothing**
 

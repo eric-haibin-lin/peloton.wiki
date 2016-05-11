@@ -1,7 +1,7 @@
 # MemSQL 
 
 ## Description
-MemSQL is a distributed in-memory relational database with high performance on both transactional and analytical workload. 
+MemSQL is a distributed in-memory relational database with high performance on both transactional and analytical workload, well-integrated with Spark & Kafka for real-time analysis.  
 
 ## History
 MemSQL was a Y-combinator graduate, founded in 2011.
@@ -16,12 +16,12 @@ MemSQL has a two-tier, clustered architecture. The nodes in upper tier are **agg
 ## Query Interface 
 **Query Interface Options: SQL**
 
-MemSQL supports a subset of MySQL syntax, plus extensions for distributed SQL, geospatial and JSON queries. 
+MemSQL supports a subset of MySQL syntax, plus extensions for distributed SQL, geospatial and JSON queries. MySQL wire protocol is supported. 
 
 ## Data Model
-**Data Model Options: Relational**
+**Data Model Options: Relational, Key/Value**
 
-MemSQL is a distributed relational database. 
+MemSQL is a distributed relational database. It also supports two-column key/value store. 
 
 ## Storage Model 
 **Storage Model Options: N-ary Storage Model, Decomposition Storage Model** 
@@ -36,7 +36,7 @@ In MemSQL, rowstore is completely in-memory and columnstore is disk-backed.
 ## Concurrency Control
 **Concurrency Control Options: MVCC** 
 
-MemSQL uses multi-version concurrency control. 
+MemSQL uses multi-version concurrency control. Reads are not blocked, writes acquire row-level locks. 
 
 ## Isolation Levels
 **Isolation Level Options: Read Committed, Snapshot Isolation(?)**
@@ -60,7 +60,7 @@ MemSQL currently supports foreign keys to assist sharding, but referential integ
 ## Logging
 **Logging Options: Physical Logging, <del>Physiological Logging</del>(?)**
 
-
+MemSQL implements write-ahead-logging which records only committed transactions. It uses a transaction buffer pool as back-pressure mechanism so that a worker thread doesn't generate indefinite amount of logs. Replication is implemented based on log recovery. 
 
 ## Checkpoints 
 **Checkpoint Options: Non-Blocking, Consistent**
@@ -86,7 +86,7 @@ MemSQL uses Tuple-at-a-Time Model for rowstore query execution, uses Vectorized 
 
 Nested loop join, index-nested loop join, merge join and hash join are supported in MemSQL. Joins between two Columnstore tables are often executed as sort merge join. 
 
-For distributed join queries, if two tables are joined with identical shard key, the join will be performed locally; otherwise dataset is broadcast to other nodes via the network.  
+For distributed join queries, if two tables are joined with identical shard key, the join will be performed locally; otherwise dataset is broadcast to other nodes via the network. 
 
 ## Query Compilation 
 **Query Compilation Options: Code Generation(?), JIT Compilation**
